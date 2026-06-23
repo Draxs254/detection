@@ -1,0 +1,25 @@
+title: Hidden and Encoded PowerShell Execution
+id: c43f4930-9a97-4f4f-82a9-baf3eb247c80
+status: stable
+description: Detects obfuscated and encoded PowerShell commands commonly used during initial compromises.
+author: User
+date: 2026/06/23
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    product: windows
+    service: powershell
+detection:
+    powershell_execution:
+        Payload|contains: 'powershell.exe'
+    obfuscation_flags:
+        Payload|contains:
+            - '-encodedcommand'
+            - '-e '
+            - '-enc'
+            - '-hidden'
+    condition: powershell_execution and obfuscation_flags
+falsepositives:
+    - Legitimate administrative system optimization scripts.
+level: high
